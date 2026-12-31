@@ -1,0 +1,58 @@
+name: Build Windows (Inceo Music)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Windows x64 (.exe + Setup + Portable)
+    runs-on: windows-latest
+    env:
+      VERSION: "0.5.2"
+      YTM_VERSION: "0.5.2"
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: inceo-windows-x64
+
+      - name: Build Windows release binary
+        run: cargo build --release --locked
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build Windows Installer & Portable Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force installer\Output | Out-Null
+          Copy-Item target\release\ytm-rs.exe installer\Output\InceoMusic.exe -Force
+
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=$env:VERSION" installer\ytm-rs.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $portable = "installer\Output\portable"
+          New-Item -ItemType Directory -Force $portable | Out-Null
+          Copy-Item target\release\ytm-rs.exe (Join-Path $portable "InceoMusic.exe") -Force
+          Copy-Item installer\portable.txt, README.md, LICENSE $portable -Force
+          & "$env:SystemRoot\System32\tar.exe" -a -c -f "installer\Output\inceo-music-portable-$env:VERSION.zip" -C $portable InceoMusic.exe portable.txt README.md LICENSE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: InceoMusic-Windows-x64
+          path: |
+            installer/Output/InceoMusic.exe
+            installer/Output/inceo-music-setup-${{ env.VERSION }}.exe
+            installer/Output/inceo-music-portable-${{ env.VERSION }}.zip
+          if-no-files-found: error
