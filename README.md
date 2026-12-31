@@ -13,7 +13,10 @@ Developed by **Manish khator**
 [![Telegram](https://img.shields.io/badge/Telegram-@inceo__tech-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/inceo_tech)
 [![License](https://img.shields.io/badge/License-GPL--3.0-green?style=for-the-badge)](LICENSE)
 
-[Download Latest Windows Release](https://github.com/inceo-tech/InceoMusic/releases/latest) · [Android App](https://github.com/inceo-tech/InceoMusic-Mobile) · [Join Telegram Channel](https://t.me/inceo_tech)
+[Official Website](https://inceo-tech.github.io/inceomusic.github.io/) · [Download Latest Windows Release](https://github.com/inceo-tech/InceoMusic/releases/latest) · [Android App](https://github.com/inceo-tech/InceoMusic-Mobile) · [Join Telegram Channel](https://t.me/inceo_tech)
+
+<br />
+<img src="https://inceo-tech.github.io/inceomusic.github.io/assets/showcase-windows.jpg" alt="Inceo Music Windows Showcase" width="100%" />
 
 </div>
 
