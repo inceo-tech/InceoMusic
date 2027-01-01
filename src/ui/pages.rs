@@ -5777,7 +5777,20 @@ fn settings_about(app: &mut App, ui: &mut Ui) {
             app.toast(tr!("settings-version-copied"));
         }
         divider(ui);
-        setting_row(ui, "Developer", Some("Manish khator"), |_| {});
+        setting_row(ui, "Developer", Some("Manish Khator"), |_| {});
+        for (title, sub, url) in [
+            ("Official Website", "inceomusic.github.io", "https://inceomusic.github.io/"),
+            ("Telegram Channel", "@inceo_tech", "https://t.me/inceo_tech"),
+            ("GitHub Repository", "inceo-tech/InceoMusic", "https://github.com/inceo-tech/InceoMusic"),
+            ("Artist Website", "manishkhator.netlify.app", "https://manishkhator.netlify.app"),
+        ] {
+            divider(ui);
+            setting_row_buttons(ui, title, Some(sub), &[tr!("settings-open")], |ui| {
+                if pill(ui, tr!("settings-open"), None, false).clicked() {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab(url));
+                }
+            });
+        }
         divider(ui);
         setting_row_buttons(ui, tr!("settings-log-files"), Some(tr!("settings-log-files-desc")), &[tr!("settings-open")], |ui| {
             if pill(ui, tr!("settings-open"), Some(icon::FOLDER_OPEN), false).clicked() {
@@ -5808,7 +5821,7 @@ fn settings_sign_off(app: &mut App, ui: &mut Ui) {
     let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 112.0), Sense::hover());
     icon_at(ui, crate::appicon::get(app.app_icon), Rect::from_center_size(pos2(rect.center().x, rect.top() + 22.0), vec2(44.0, 44.0)));
     ui.painter().text(pos2(rect.center().x, rect.top() + 58.0), Align2::CENTER_CENTER, "Inceo Music", theme::bold(17.0), theme::text());
-    ui.painter().text(pos2(rect.center().x, rect.top() + 80.0), Align2::CENTER_CENTER, "Developed by Manish khator", theme::semibold(13.0), theme::text_dim());
+    ui.painter().text(pos2(rect.center().x, rect.top() + 80.0), Align2::CENTER_CENTER, "Developed by Manish Khator", theme::semibold(13.0), theme::text_dim());
     ui.painter().text(pos2(rect.center().x, rect.top() + 100.0), Align2::CENTER_CENTER, text, theme::regular(12.5), theme::text_dim());
 }
 

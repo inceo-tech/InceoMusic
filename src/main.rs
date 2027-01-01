@@ -476,7 +476,7 @@ fn log_file_path() -> Option<std::path::PathBuf> {
     if cfg!(debug_assertions) {
         return None;
     }
-    Some(data_dir().join("aeri.log"))
+    Some(data_dir().join("inceomusic.log"))
 }
 
 #[cfg(windows)]
@@ -493,14 +493,20 @@ fn hwnd(_: &eframe::CreationContext) -> Option<*mut std::ffi::c_void> {
     None
 }
 
-/// Makes the last run's `aeri.log` in `dir` its `aeri.prev.log`. Versions before the rename
-/// to Aeri called them `ytm-rs.log` and `ytm-rs.prev.log`: after an update the last run's is
-/// kept under the new name, and what's left of the old ones goes, so a stale one isn't sent
-/// with a bug report.
+/// Makes the last run's `inceomusic.log` in `dir` its `inceomusic.prev.log`, cleaning up
+/// legacy `aeri.log` / `ytm-rs.log` files left by older versions.
 fn keep_last_log(dir: &std::path::Path) {
-    let (log, old) = (dir.join("aeri.log"), dir.join("ytm-rs.log"));
-    let last = if log.exists() { &log } else { &old };
-    let _ = std::fs::rename(last, dir.join("aeri.prev.log"));
+    let (log, prev_aeri, old) = (dir.join("inceomusic.log"), dir.join("aeri.log"), dir.join("ytm-rs.log"));
+    let last = if log.exists() {
+        &log
+    } else if prev_aeri.exists() {
+        &prev_aeri
+    } else {
+        &old
+    };
+    let _ = std::fs::rename(last, dir.join("inceomusic.prev.log"));
+    let _ = std::fs::remove_file(&prev_aeri);
+    let _ = std::fs::remove_file(dir.join("aeri.prev.log"));
     let _ = std::fs::remove_file(&old);
     let _ = std::fs::remove_file(dir.join("ytm-rs.prev.log"));
 }

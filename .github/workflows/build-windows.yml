@@ -11,8 +11,8 @@ jobs:
     name: Windows x64 (.exe + Setup + Portable)
     runs-on: windows-latest
     env:
-      VERSION: "0.5.2"
-      YTM_VERSION: "0.5.2"
+      VERSION: "0.5.3"
+      YTM_VERSION: "0.5.3"
     steps:
       - name: Checkout source
         uses: actions/checkout@v4

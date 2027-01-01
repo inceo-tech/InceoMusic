@@ -6,10 +6,10 @@
 
 **A fast, native YouTube Music & Offline Folder Music Player for Windows**
 
-Developed by **Manish khator**
+Developed by **Manish Khator**
 
 [![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11%20(x64)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/inceo-tech/InceoMusic/releases/latest)
-[![Release](https://img.shields.io/badge/Release-v0.5.2-FF2E63?style=for-the-badge)](https://github.com/inceo-tech/InceoMusic/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v0.5.3-FF2E63?style=for-the-badge)](https://github.com/inceo-tech/InceoMusic/releases/latest)
 [![Telegram](https://img.shields.io/badge/Telegram-@inceo__tech-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/inceo_tech)
 [![License](https://img.shields.io/badge/License-GPL--3.0-green?style=for-the-badge)](LICENSE)
 
@@ -28,9 +28,9 @@ Get the latest ready-to-use Windows files from [**Releases**](https://github.com
 
 | File | Description | Recommended |
 | :--- | :--- | :--- |
-| **`inceo-music-setup-0.5.2.exe`** | Full Windows installer (Desktop & Start Menu shortcuts) | **Best for most users** |
+| **`inceo-music-setup-0.5.3.exe`** | Full Windows installer (Desktop & Start Menu shortcuts) | **Best for most users** |
 | **`InceoMusic.exe`** | Standalone executable (run directly, no install needed) | Quick launch |
-| **`inceo-music-portable-0.5.2.zip`** | Portable archive (carry on USB drive) | Portable use |
+| **`inceo-music-portable-0.5.3.zip`** | Portable archive (carry on USB drive) | Portable use |
 
 > Looking for the Android app? Download [**Inceo Music Mobile (APK)**](https://github.com/inceo-tech/InceoMusic-Mobile/releases/latest).
 
@@ -43,7 +43,7 @@ Get the latest ready-to-use Windows files from [**Releases**](https://github.com
 - **Built-in Offline Folder Music Player** — Play your own local music folders **100% offline** with no internet and no sign-in required.
 - **Smart Local Library** — Supports `.mp3`, `.m4a`, `.flac`, `.wav`, `.ogg`, `.opus`, `.aac`, `.alac`, and `.webm` with embedded album art and sidecar `.lrc` lyrics.
 - **Audio Effects & Controls** — Equalizer, bass boost, reverb, playback speed/pitch, stereo controls, queue management, shuffle, and repeat.
-- **Modern Desktop Experience** — Custom **Inceo Music** branding & logo across window, taskbar, tray icon, and installer; mini player; global media hotkeys; dynamic blurred album-art backgrounds; custom themes.
+- **Modern Desktop Experience** — 100% **Inceo Music** branding & logo across window, taskbar, tray icon, updater, release notes, logs, and installer; in-app Website/Telegram/GitHub links; mini player; global media hotkeys; dynamic blurred album-art backgrounds; custom themes.
 
 ---
 

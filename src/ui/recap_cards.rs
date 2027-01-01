@@ -1501,8 +1501,8 @@ pub fn file_name(s: &Stats, what: Picture) -> String {
         p => p.key().to_owned(),
     };
     match what {
-        Picture::Card(f) => format!("aeri-{period}-{}.png", f.key()),
-        Picture::Slide(i) => format!("aeri-{period}-story-{}.png", i + 1),
+        Picture::Card(f) => format!("inceomusic-{period}-{}.png", f.key()),
+        Picture::Slide(i) => format!("inceomusic-{period}-story-{}.png", i + 1),
     }
 }
 

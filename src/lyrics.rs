@@ -962,7 +962,7 @@ impl Client {
             .get(LRCLIB_SEARCH)
             .query(&params)
             // LRCLib asks clients to say who they are.
-            .header(reqwest::header::USER_AGENT, concat!("Aeri/", env!("CARGO_PKG_VERSION"), " (https://github.com/grapedjuice/aeri)"))
+            .header(reqwest::header::USER_AGENT, concat!("InceoMusic/", env!("CARGO_PKG_VERSION"), " (https://github.com/inceo-tech/InceoMusic)"))
             .timeout(Duration::from_secs(10))
             .send()
             .await?

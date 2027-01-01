@@ -1,15 +1,14 @@
-; Inno Setup script for Aeri. The app was called ytm-rs before: its exe, its folder in
-; %APPDATA% and this script keep that name.
+; Inno Setup script for Inceo Music.
 ; Build: cargo build --release, then
 ;   iscc installer\ytm-rs.iss
-; Output: installer\Output\aeri-setup-<version>.exe
+; Output: installer\Output\inceo-music-setup-<version>.exe
 ; ARM64: cargo build --release --target aarch64-pc-windows-msvc, then
 ;   iscc /DArm64 installer\ytm-rs.iss  ->  aeri-setup-<version>-arm64.exe
 
 #define AppName "Inceo Music"
 ; A nightly build passes its own: iscc /DAppVersion=0.2.34-nightly.20261110
 #ifndef AppVersion
-  #define AppVersion "0.5.2"
+  #define AppVersion "0.5.3"
 #endif
 #define AppExe "ytm-rs.exe"
 #ifdef Arm64
@@ -26,7 +25,7 @@
 AppId={{6E0B7C4A-2D1F-4C8E-9B3A-7F5D1E2A9C40}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=Manish khator
+AppPublisher=Manish Khator
 AppPublisherURL=https://github.com/inceo-tech/InceoMusic
 AppSupportURL=https://github.com/inceo-tech/InceoMusic/issues
 DefaultDirName={autopf}\{#AppName}

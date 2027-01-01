@@ -888,12 +888,12 @@ settings-whats-new-in = What's new in { $version }
 
 ## About
 
-settings-about-tagline = A fast, native YouTube Music & offline folder player for Windows. Developed by Manish khator.
+settings-about-tagline = A fast, native YouTube Music & offline folder player for Windows. Developed by Manish Khator.
 settings-copy = Copy
 settings-copy-version-tip = Double-click to copy the version
 settings-version-copied = Version copied
 settings-log-files = Log files
-settings-log-files-desc = This run's aeri.log and the last run's aeri.prev.log, to attach to a bug report.
+settings-log-files-desc = This run's inceomusic.log and the last run's inceomusic.prev.log, to attach to a bug report.
 settings-about-lyrics-sources = Better Lyrics API: LRCLIB, QQ, KuGou and Better Lyrics TTML
 settings-about-themes-credit = Made by the community, many adapted from the Better Lyrics theme store; each card credits its creators
 settings-background = Background

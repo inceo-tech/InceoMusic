@@ -17,7 +17,7 @@ ui-theme = 테마
 ui-from-file = 파일에서
 ui-automatic = 자동
 window-system-titlebar = 시스템의
-window-app-titlebar = Aeri의
+window-app-titlebar = Inceo Music의
 window-minimize = 최소화
 window-maximize = 최대화
 # macOS menu bar: the app menu's item that opens Settings, the Window menu and its Close.
@@ -28,7 +28,7 @@ window-restore = 복원
 window-tray-hide = Inceo Music 숨기기
 window-tray-show = Inceo Music 표시
 window-quit = 종료
-window-startup-error-title = Aeri을 열지 못했습니다
+window-startup-error-title = Inceo Music을 열지 못했습니다
 window-startup-error-log = 자세한 내용은 { $path }에 기록되었습니다.
 window-update-available = 업데이트 가능
 window-release-available = Inceo Music { $version }가 나왔습니다

@@ -1,11 +1,11 @@
 [package]
 name = "ytm-rs"
-version = "0.5.2"
+version = "0.5.3"
 edition = "2024"
 license = "GPL-3.0-only"
-authors = ["Manish khator"]
+authors = ["Manish Khator"]
 repository = "https://github.com/inceo-tech/InceoMusic"
-description = "Inceo Music - Native YouTube Music & Offline Music Player for Windows by Manish khator"
+description = "Inceo Music - Native YouTube Music & Offline Music Player for Windows by Manish Khator"
 
 [dependencies]
 anyhow = "1.0.104"
