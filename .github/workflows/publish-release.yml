@@ -1,0 +1,41 @@
+name: Publish Release From Build Artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Build workflow run ID"
+        required: true
+      tag:
+        description: "Release tag (e.g. v0.5.3)"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  upload-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact from build run
+        uses: actions/download-artifact@v4
+        with:
+          name: InceoMusic-Windows-x64
+          path: artifacts
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: List downloaded artifacts
+        run: ls -lh artifacts
+
+      - name: Upload assets to draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if gh release view "$TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/* -R "${{ github.repository }}" --clobber
+          else
+            gh release create "$TAG" artifacts/* -R "${{ github.repository }}" --target main --draft --title "Inceo Music $TAG (Windows)" --notes "Draft release created from build run ${{ inputs.run_id }}."
+          fi
